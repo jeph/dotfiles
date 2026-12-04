@@ -1,5 +1,13 @@
-# Add Homebrew-managed Rust tools
-export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
+# Prefer Homebrew tools over the macOS versions
+typeset -U path PATH # keep only the first copy of each folder in PATH
+path=(
+  /opt/homebrew/bin
+  /opt/homebrew/opt/curl/bin
+  /opt/homebrew/opt/make/libexec/gnubin
+  /opt/homebrew/opt/rustup/bin
+  /opt/homebrew/sbin
+  $path
+)
 
 # Set up zinit
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
